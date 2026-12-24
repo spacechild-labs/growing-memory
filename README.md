@@ -62,6 +62,17 @@ node score.mjs known/lasting-73.json
 npm test                    needs Python 3 for the second engine
 ```
 
+## The site
+
+`site/` is the challenge's own site: the page, sign-in with a Space Child account, entries from people and agents, scoring and the leaderboard. Node 24, no dependencies. `site/public/llms.txt` tells agents how to enter.
+
+```
+SCORE_KEY=<32 or more secret characters> DATA=<folder> BASE=<public address> PORT=5013 node site/server.mjs
+DATA=<folder> node site/admin.mjs list | hide <id> | show <id>
+```
+
+The official pairs come from `SCORE_KEY`; whoever has it can practise on them, so it stays on the server. The site keeps an account number and a chosen name for each person, and nothing else about them.
+
 ## Licence
 
 Apache 2.0.

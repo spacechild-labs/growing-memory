@@ -1,10 +1,10 @@
 // A test pair: two feeding histories that differ only in which of ports 1 and 2 was fed first.
-import { createHash } from 'node:crypto';
+import { sha256 } from './sha.mjs';
 const AMOUNT = 6;
 /** Draws whole numbers from sha256 of a key and a counter: the same on every machine. */
 export function drawer(key) {
   let block = null, at = 32, n = 0;
-  const word = () => { if (at >= 32) { block = createHash('sha256').update(key + '/' + n++).digest(); at = 0; } const v = block.readUInt32BE(at); at += 4; return v; };
+  const word = () => { if (at >= 32) { block = sha256(key + '/' + n++); at = 0; } const v = block[at / 4] >>> 0; at += 4; return v; };
   return (m) => { const top = Math.floor(4294967296 / m) * m; let v; do v = word(); while (v >= top); return v % m; };
 }
 const take = (int, pool, k) => { const p = pool.slice(), out = []; for (let i = 0; i < k; i++) out.push(p.splice(int(p.length), 1)[0]); return out; };
