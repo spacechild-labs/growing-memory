@@ -1,0 +1,8 @@
+{
+  "name": "growing-memory",
+  "version": "0.1.0",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "scripts": { "score": "node score.mjs", "test": "node --test tests/*.test.mjs" }
+}
