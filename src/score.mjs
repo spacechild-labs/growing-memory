@@ -23,11 +23,11 @@ export function run(rule, feeds, last, ports, end) {
 }
 export const differs = (x, y) => { for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return true; return false; };
 
-/** key: the secret or practice key the pairs are drawn from. fit, test: pairs for each quiet time. */
-export function score(rule, { key = 'practice', fit = 400, test = 400 } = {}) {
+/** key: the secret or practice key the pairs are drawn from. fit, test: pairs for each quiet time. A score counts all QUIET. */
+export function score(rule, { key = 'practice', fit = 400, test = 400, quiets = QUIET } = {}) {
   const rows = [];
   let ends = 0, alone = 0, all = 0;
-  for (const quiet of QUIET) {
+  for (const quiet of quiets) {
     // The reader: for every cell of every frame, how much oftener it was occupied when port 1 came first.
     const w = new Int32Array(FRAMES * CELLS);
     for (let i = 0; i < fit; i++) {

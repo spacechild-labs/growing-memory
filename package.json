@@ -4,5 +4,5 @@
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
-  "scripts": { "score": "node score.mjs", "test": "node --test tests/*.test.mjs" }
+  "scripts": { "score": "node score.mjs", "site": "node site/server.mjs", "test": "node --test tests/*.test.mjs" }
 }

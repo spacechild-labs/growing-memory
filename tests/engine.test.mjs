@@ -7,6 +7,7 @@ import { BASELINE, checkRule } from '../src/rule.mjs';
 import { makeBoard, tick, text, CELLS, NEXT } from '../src/law.mjs';
 import { pair, drawer } from '../src/pairs.mjs';
 import { score } from '../src/score.mjs';
+import { sha256 } from '../src/sha.mjs';
 const copy = (r) => JSON.parse(JSON.stringify(r));
 export function wild(name) { // a random rule of the format, mostly near the baseline so that it does something
   const int = drawer('wild/' + name), r = copy(BASELINE), v = () => [-1, 0, 1, 1, 2, 2, 3, 5, 9][int(9)];
@@ -42,6 +43,10 @@ test('no rule makes a board that cannot be', () => {
       assert.ok(sum <= fed, 'nothing is made from nothing');
     });
   }
+});
+
+test('our sha256 is sha256', () => {
+  for (let i = 0; i < 200; i++) { const t = 'grow/é/' + 'x'.repeat(i), b = Buffer.alloc(32); sha256(t).forEach((w, k) => b.writeInt32BE(w, k * 4)); assert.equal(b.toString('hex'), createHash('sha256').update(t).digest('hex')); }
 });
 
 test('the two sides of a pair differ only in who was fed first', () => {
