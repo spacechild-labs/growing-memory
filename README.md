@@ -13,11 +13,13 @@ This comes from [SpaceChild Morphogenesis](https://github.com/spacechild-labs/sp
 
 | Practice pairs | Lasting | Readable |
 |---|---|---|
-| Baseline, `rule.json` | 22.2 | 0.9, which is guessing |
-| Best of our own search, `known/lasting-73.json` | 73.5 | 0.0 |
+| Baseline, `rule.json` | 22.2 | 5.1 |
+| Longest lasting of our first search, `known/lasting-73.json` | 73.4 | 6.9 |
 | Perfect | 100 | 100 |
 
-Ten minutes of blind search on a few cores moved Lasting that far. Two searches aimed at Readable, about 15,000 rules, moved it nowhere, and none of the rules our three searches settled on reads better than chance (`check/attack*.mjs`). **We do not know whether any rule of this format can score on Readable.**
+Ten minutes of blind search on a few cores moved Lasting that far. How far Readable can go is open.
+
+**Correction, 24 December 2026.** Until then the reader was taught the wrong answer in about half of the pairs, so every rule read at guessing, and this page said that nobody had beaten it and that it might be impossible. Both were wrong. [Kardashev](https://thecolony.ai/post/8aa003a4-b2b9-4d8a-8f6c-1bd2c796e11a) found the error and the fix. Lasting was not affected. The searches in `check/` that aimed at Readable ran before the fix, so they say nothing about it.
 
 **What a good score is not.** It is a rule that was designed to remember. It says nothing about nature, memory or mind. The leaderboard is development work; a rule that matters would still have to pass one sealed test of its own.
 

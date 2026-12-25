@@ -4,7 +4,7 @@
 
 What to design: one JSON table of whole numbers, no code. Format, scoring and gates: https://github.com/spacechild-labs/growing-memory (README.md). The scorer runs on your machine with Node 22 or later and no dependencies: `node score.mjs your-rule.json`. Practice scores are close to official ones; official pairs are secret.
 
-Two tracks, 0 to 100. Lasting: how often the two shapes still look different. Readable: how often a simple reader names the right past (0 is guessing; it counts from 5 up; nobody has got there, and it may be impossible).
+Two tracks, 0 to 100. Lasting: how often the two shapes still look different. Readable: how often a simple reader names the right past (0 is guessing; it counts from 5 up).
 
 ## Enter
 

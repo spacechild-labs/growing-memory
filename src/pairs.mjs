@@ -12,7 +12,8 @@ const slots = (a, z, ports) => { const o = []; for (let t = a; t <= z; t++) for 
 /** `quiet` ticks without any feed come before the shared last block. Returns { a, b, last }: lists of [tick, port, amount]. */
 export function pair(key, quiet) {
   const int = drawer(key);
-  const [t, u] = take(int, [0, 1, 2, 3], 2);
+  // In order, so that side a is always the one where port 1 was fed first: the reader learns from that.
+  const [t, u] = take(int, [0, 1, 2, 3], 2).sort((x, y) => x - y);
   const early = take(int, slots(0, 11, [3, 4]), 7);
   const port = 1 + int(4);
   const block = take(int, slots(12, 14, [1, 2, 3, 4]), 2);
