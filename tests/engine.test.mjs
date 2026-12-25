@@ -54,6 +54,9 @@ test('the two sides of a pair differ only in who was fed first', () => {
     const p = pair('p' + i, 10), a = new Set(p.a.map(String)), b = new Set(p.b.map(String));
     const only = [...a].filter((x) => !b.has(x));
     assert.ok(only.length === 2 && only.every((x) => Number(x.split(',')[0]) < 4 && Number(x.split(',')[1]) < 3));
+    // the label the reader is taught: in a port 1 was fed first, in b port 2
+    const first = (l, q) => l.find((f) => f[1] === q)[0];
+    assert.ok(first(p.a, 1) < first(p.a, 2) && first(p.b, 2) < first(p.b, 1));
     for (const q of [1, 2, 3, 4]) assert.equal(p.a.filter((f) => f[1] === q).length, p.b.filter((f) => f[1] === q).length);
     assert.ok(!p.a.some((f) => f[0] > 11 && f[0] < 22));
   }
